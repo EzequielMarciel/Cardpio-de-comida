@@ -1,0 +1,211 @@
+
+
+:root {
+    --nav:#ee6f6f;
+    --bg: #fff8f0;
+    --text: #222;
+    --card: #fff;
+    --primary: #c0392b;
+  }
+  body.dark {
+    --nav:#990000;
+    --bg: #1e1e1e;
+    --text: #e2e2e2;
+    --card: #2a2a2a;
+    --primary: #e74c3c;
+  }
+  body {
+    margin: 0;
+    font-family: sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s ease;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 20px;
+    position: relative;
+  }
+  .menu-toggle {
+    font-size: 28px;
+    cursor: pointer;
+    display: none;
+  }
+  #toggleTheme {
+    font-size: 20px;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  /* MENU */
+  nav {
+    padding: 10px 20px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    justify-content: center;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: bold;
+  }
+  /* CARDÁPIO */
+  main {
+    padding: 20px;
+  }
+  .cardapio-section {
+    margin-bottom: 30px;
+  }
+  .cardapio-section h2 {
+    margin-bottom: 15px;
+    color: var(--primary);
+  }
+  .item {
+    background: var(--card);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .item h3 {
+    margin: 0;
+  }
+  .item span {
+    font-weight: bold;
+    float: right;
+  }
+  /* RESPONSIVO */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+      color: #fff;
+    }
+    nav {
+      display: none;
+    }
+    nav.active {
+      display: block;
+    }
+    nav ul {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+/* Estilos padrão (tema claro) */
+body {
+    overflow:scroll;
+  background-color: #fff;
+  color: #333;
+}
+/* Estilos para o tema escuro */
+body.dark {
+  background-color: #333;
+  color: #fff;
+}
+.dark header {
+  background-color: #222;
+}
+.dark nav {
+  background-color: #444;
+}
+.dark .cardapio-section {
+  background-color: #555;
+}
+.dark .item {
+  border-color: #666;
+}
+
+  
+style.css
+
+Exibindo style.css…
+
+/* ----------------------------Adicionado------------------------------ */
+
+/* Rolagem suave para links com hash (#...) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Se tiver cabeçalho fixo, ajuste a margem de rolagem do título */
+.cardápio-section h2 {
+  scroll-margin-top: 80px; /* ajuste conforme a altura do header, se houver */
+}
+
+/* Piscar o título quando a seção é o alvo (#id na URL) */
+.cardápio-section:target h2 {
+  animation: tituloFlash 1s ease-in-out 2;
+  border-radius: 4px;
+}
+
+@keyframes tituloFlash {
+  0%, 100% { background-color: transparent; }
+  25%, 75% { background-color: #9e1212;
+    box-shadow:0 4px 12px rgba(166, 2, 2, 0.8) ;
+ } /* amarelo claro de destaque */
+}
+
+.item {
+    background: linear-gradient(to bottom, rgba(224, 8, 8, 0.479), rgba(13, 255, 0, 0.527));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.item:hover{
+    transform: scale(1.02);
+    background-color: #eb776a;
+    text-decoration: underline;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+h2{
+    text-align: start;
+    border-radius: 7px;
+    color: #4f0099;
+    background-color: #d8c242;
+    box-shadow: 0 8px 14px #d8c242;
+}
+
+
+.shooting-star {
+  position: fixed;
+  top: -50px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(45deg);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: fall 2.5s linear forwards;
+  z-index: 0;
+}
+
+@keyframes fall {
+  to {
+    transform: translate(800px, 800px) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+.item img {
+    justify-self: center;
+  width: 10%;
+  height: auto;
+  border-radius: 6px;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+/* Efeito ao passar o mouse no item */
+.item:hover img {
+  transform: scale(1.8); /* aumenta 8% */
+}
+
